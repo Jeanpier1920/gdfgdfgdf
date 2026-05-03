@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Jeanpier Campos Guevara</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F5F0;
+    --ink: #1A1916;
+    --muted: #6B6860;
+    --accent: #2D2D2A;
+    --line: #D8D4CC;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--line);
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem;
+    z-index: 100;
+  }
+  nav a {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+
+  /* CARATULA */
+  #caratula {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .year {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .initials {
+    width: 90px;
+    height: 90px;
+    border: 0.5px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    margin: 0 auto 3rem;
+    letter-spacing: 0.05em;
+  }
+  h1.nombre {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  h1.nombre em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .subtitulo {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .instituto {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .linea-deco {
+    width: 40px;
+    height: 0.5px;
+    background: var(--line);
+    margin: 3rem auto;
+  }
+
+  /* SECCION GENERAL */
+  section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--line);
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+  p.body-text {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  /* FODA */
+  .foda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 0.5px solid var(--line);
+    margin-top: 3rem;
+  }
+  .foda-cell {
+    background: var(--cream);
+    padding: 2rem;
+  }
+  .foda-letra {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+    opacity: 0.15;
+  }
+  .foda-titulo {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .foda-input-area {
+    background: transparent;
+    border: none;
+    border-bottom: 0.5px solid var(--line);
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    padding: 0.3rem 0;
+    margin-bottom: 0.5rem;
+    outline: none;
+    resize: none;
+  }
+  .foda-input-area::placeholder { color: var(--line); }
+
+  /* GALERIA */
+  #galeria { max-width: 900px; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .galeria-slot {
+    aspect-ratio: 4/3;
+    border: 0.5px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .galeria-slot:hover { border-color: var(--ink); background: #F0EDE6; }
+  .galeria-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .slot-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .plus-icon {
+    width: 32px;
+    height: 32px;
+    border: 0.5px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .slot-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,25,22,0);
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .galeria-slot:hover .img-overlay { background: rgba(26,25,22,0.4); }
+  .overlay-btn {
+    opacity: 0;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 0.5px solid var(--cream);
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    background: transparent;
+    transition: opacity 0.2s;
+    font-family: var(--sans);
+  }
+  .galeria-slot:hover .overlay-btn { opacity: 1; }
+  .tarea-nombre {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tarea-nombre.con-img { color: rgba(247,245,240,0.9); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--line);
+  }
+
+  input[type="file"] { display: none; }
+
+  @media (max-width: 600px) {
+    .foda-grid { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#caratula">Inicio</a>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#foda">FODA</a>
+  <a href="#galeria">Trabajos</a>
+</nav>
+
+<!-- CARATULA -->
+<div id="caratula">
+  <p class="year">Portafolio académico · 2025</p>
+  <div class="initials">JCG</div>
+  <h1 class="nombre"><em>Jeanpier</em><br>Campos Guevara</h1>
+  <p class="subtitulo">Formación docente</p>
+  <p class="instituto">Instituto Superior Auguste Renoir</p>
+  <div class="linea-deco"></div>
+  <p style="font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);">Profesor de Educación Primaria</p>
+</div>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <p class="section-label">01 — Sobre mí</p>
+  <h2 class="section-title">Quién soy</h2>
+  <p class="body-text" contenteditable="true" style="outline:none; border-bottom: 0.5px dashed var(--line); padding-bottom: 0.5rem;">
+    Haz clic aquí para escribir tu descripción personal. Puedes contar tu motivación por la docencia, tus valores como futuro maestro, tus intereses y lo que te hace único como educador.
+  </p>
+  <p style="font-size: 11px; color: var(--line); letter-spacing: 0.1em; margin-top: 0.5rem;">↑ Haz clic en el texto para editarlo directamente</p>
+</section>
+
+<!-- FODA -->
+<section id="foda">
+  <p class="section-label">02 — Análisis</p>
+  <h2 class="section-title">Mi FODA</h2>
+  <p class="body-text">Un análisis reflexivo de mis fortalezas, oportunidades, debilidades y amenazas como docente en formación.</p>
+
+  <div class="foda-grid">
+    <div class="foda-cell">
+      <div class="foda-letra">F</div>
+      <p class="foda-titulo">Fortalezas</p>
+      <textarea class="foda-input-area" placeholder="Ej: Paciencia, creatividad..." rows="4"></textarea>
+    </div>
+    <div class="foda-cell">
+      <div class="foda-letra">O</div>
+      <p class="foda-titulo">Oportunidades</p>
+      <textarea class="foda-input-area" placeholder="Ej: Prácticas en colegios..." rows="4"></textarea>
+    </div>
+    <div class="foda-cell">
+      <div class="foda-letra">D</div>
+      <p class="foda-titulo">Debilidades</p>
+      <textarea class="foda-input-area" placeholder="Ej: Gestión del tiempo..." rows="4"></textarea>
+    </div>
+    <div class="foda-cell">
+      <div class="foda-letra">A</div>
+      <p class="foda-titulo">Amenazas</p>
+      <textarea class="foda-input-area" placeholder="Ej: Competencia laboral..." rows="4"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" style="max-width: 900px;">
+  <p class="section-label">03 — Trabajos</p>
+  <h2 class="section-title">Mis tareas</h2>
+  <p class="body-text">Haz clic en cada recuadro para subir una imagen de tu tarea.</p>
+
+  <div class="galeria-grid" id="galeria-grid"></div>
+  <button onclick="agregarSlot()" style="margin-top: 2rem; background: transparent; border: 0.5px solid var(--line); padding: 0.6rem 1.5rem; font-family: var(--sans); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); cursor: pointer;">
+    + Agregar espacio
+  </button>
+</section>
+
+<footer>
+  Jeanpier Campos Guevara · Instituto Auguste Renoir · 2025
+</footer>
+
+<input type="file" id="file-input" accept="image/*">
+
+<script>
+  let slotActivo = null;
+  let slotCount = 0;
+
+  function agregarSlot() {
+    slotCount++;
+    const grid = document.getElementById('galeria-grid');
+    const slot = document.createElement('div');
+    slot.className = 'galeria-slot';
+    slot.dataset.id = slotCount;
+    slot.innerHTML = `
+      <div class="slot-placeholder">
+        <div class="plus-icon">+</div>
+        <span class="slot-label">Tarea ${slotCount}</span>
+      </div>
+    `;
+    slot.onclick = () => abrirSelector(slot);
+    grid.appendChild(slot);
+  }
+
+  function abrirSelector(slot) {
+    slotActivo = slot;
+    if (!slot.dataset.hasImg) {
+      document.getElementById('file-input').click();
+    }
+  }
+
+  document.getElementById('file-input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file || !slotActivo) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const id = slotActivo.dataset.id;
+      slotActivo.innerHTML = `
+        <img src="${ev.target.result}" alt="Tarea ${id}">
+        <div class="img-overlay">
+          <button class="overlay-btn" onclick="quitarImg(this.closest('.galeria-slot'))">Quitar imagen</button>
+        </div>
+        <span class="tarea-nombre con-img">Tarea ${id}</span>
+      `;
+      slotActivo.dataset.hasImg = '1';
+      slotActivo.onclick = null;
+      this.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function quitarImg(slot) {
+    const id = slot.dataset.id;
+    delete slot.dataset.hasImg;
+    slot.innerHTML = `
+      <div class="slot-placeholder">
+        <div class="plus-icon">+</div>
+        <span class="slot-label">Tarea ${id}</span>
+      </div>
+    `;
+    slot.onclick = () => abrirSelector(slot);
+  }
+
+  for (let i = 0; i < 6; i++) agregarSlot();
+</script>
+</body>
+</html>
